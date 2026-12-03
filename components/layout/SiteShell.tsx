@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import { dataSourceKind, getSiteSettings } from "@/lib/data";
+import { getSiteSettings } from "@/lib/data";
 import { Header } from "./Header";
-import { Footer } from "./Footer";
 
 export async function SiteShell({ children }: { children: ReactNode }) {
   const settings = await getSiteSettings();
@@ -17,15 +16,9 @@ export async function SiteShell({ children }: { children: ReactNode }) {
 
       <Header siteTitle={settings.siteTitle} logo={settings.logo} />
 
-      <main id="main-content" className="container-page flex-1">
+      <main id="main-content" className="container-page flex-1 pb-16">
         {children}
       </main>
-
-      <Footer
-        siteTitle={settings.siteTitle}
-        description={settings.footerDescription}
-        isDemoData={dataSourceKind === "demo"}
-      />
     </div>
   );
 }
