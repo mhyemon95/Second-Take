@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Design tokens ---------- */
+:root {
+  --background: #f6f3ec;
+  --surface: #fdfbf6;
+  --surface-muted: #ece7dd;
+  --text-primary: #1e1b17;
+  --text-secondary: #6e675d;
+  --accent: #a3392f;
+  --accent-hover: #8e2f26;
+  --accent-contrast: #ffffff;
+  --border: #d9d2c5;
+  --border-strong: #c9c0b1;
+  --star-empty: #ddd5c7;
+  --focus: #a3392f;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --background: #1c1a17;
+  --surface: #252320;
+  --surface-muted: #302d29;
+  --text-primary: #f2eee5;
+  --text-secondary: #b3a99c;
+  --accent: #c25a4c;
+  --accent-hover: #d06c5e;
+  --accent-contrast: #fffaf4;
+  --border: #3d3933;
+  --border-strong: #4d4841;
+  --star-empty: #4a453e;
+  --focus: #e08a7c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-star-empty: var(--star-empty);
+
+  --font-serif: var(--font-instrument-serif), "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background: var(--background);
+    color: var(--text-primary);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1032px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Ticket-style notches where a card meets its stub. */
+@utility notch-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px));
+}
+@utility notch-top {
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%, 0 7px);
+}
