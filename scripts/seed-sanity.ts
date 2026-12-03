@@ -1,5 +1,6 @@
 /**
  * Seeds a real Sanity dataset with the demo genres, movies (with images), reviews, and site settings.
+ * Skips any genre, movie, or review whose slug already exists in the dataset (no duplicates).
  *
  * Usage:
  *   1. Set NEXT_PUBLIC_SANITY_PROJECT_ID, NEXT_PUBLIC_SANITY_DATASET, and SANITY_API_WRITE_TOKEN in .env.local
@@ -18,7 +19,7 @@ const token = process.env.SANITY_API_WRITE_TOKEN;
 if (!projectId || !token) {
   console.error(
     "Missing NEXT_PUBLIC_SANITY_PROJECT_ID or SANITY_API_WRITE_TOKEN.\n" +
-      "Copy .env.example to .env.local, add an Editor-level Sanity token, and run:\n" +
+      "Add an Editor-level Sanity token to .env.local and run:\n" +
       "  npx tsx --env-file=.env.local scripts/seed-sanity.ts",
   );
   process.exit(1);
@@ -40,23 +41,45 @@ async function uploadImage(fileName: string) {
   return asset._id;
 }
 
+async function fetchExistingBySlug(type: string): Promise<Map<string, string>> {
+  const docs = await client.fetch<Array<{ _id: string; slug: string }>>(
+    `*[_type == $type && defined(slug.current)]{ _id, "slug": slug.current }`,
+    { type },
+  );
+  return new Map(docs.map((d) => [d.slug, d._id]));
+}
+
 async function run() {
   console.log(`Seeding Sanity project "${projectId}" (dataset: ${dataset})...`);
 
   // 1. Genres
+  const existingGenres = await fetchExistingBySlug("genre");
+  const genreIds = new Map<string, string>(existingGenres);
+  let createdGenres = 0;
+
   for (const genre of seedGenres) {
+    if (genreIds.has(genre.slug)) continue;
+    const id = `genre-${genre.slug}`;
     await client.createOrReplace({
-      _id: `genre-${genre.slug}`,
+      _id: id,
       _type: "genre",
       title: genre.title,
       slug: { _type: "slug", current: genre.slug },
       description: genre.description,
     });
+    genreIds.set(genre.slug, id);
+    createdGenres++;
   }
-  console.log(`  ✓ ${seedGenres.length} genres`);
+  console.log(`  ✓ Genres: ${createdGenres} added (${existingGenres.size} already existed)`);
 
   // 2. Movies + image assets
+  const existingMovies = await fetchExistingBySlug("movie");
+  const movieIds = new Map<string, string>(existingMovies);
+  let createdMovies = 0;
+
   for (const movie of seedMovies) {
+    if (movieIds.has(movie.slug)) continue;
+    const id = `movie-${movie.slug}`;
     const assetId = await uploadImage(movie.image);
     const imageField = assetId
       ? {
@@ -67,18 +90,19 @@ async function run() {
       : undefined;
 
     await client.createOrReplace({
-      _id: `movie-${movie.slug}`,
+      _id: id,
       _type: "movie",
       title: movie.title,
       slug: { _type: "slug", current: movie.slug },
       poster: imageField,
       heroImage: imageField,
       releaseYear: movie.releaseYear,
-      genres: movie.genres.map((g, idx) => ({
-        _key: `${g}-${idx}`,
-        _type: "reference",
-        _ref: `genre-${g}`,
-      })),
+      genres: movie.genres
+        .map((g, idx) => {
+          const ref = genreIds.get(g);
+          return ref ? { _key: `${g}-${idx}`, _type: "reference", _ref: ref } : null;
+        })
+        .filter((x): x is { _key: string; _type: string; _ref: string } => Boolean(x)),
       runtime: movie.runtime,
       synopsis: movie.synopsis,
       story: movie.story.join("\n\n"),
@@ -89,17 +113,25 @@ async function run() {
       featuredOrder: movie.featuredOrder,
       publishedAt: movie.publishedAt,
     });
+    movieIds.set(movie.slug, id);
+    createdMovies++;
   }
-  console.log(`  ✓ ${seedMovies.length} movies`);
+  console.log(`  ✓ Movies: ${createdMovies} added (${existingMovies.size} already existed)`);
 
   // 3. Reviews
+  const existingReviews = await fetchExistingBySlug("review");
+  let createdReviews = 0;
+
   for (const review of seedReviews) {
+    if (existingReviews.has(review.slug)) continue;
+    const movieRef = movieIds.get(review.movie);
+    if (!movieRef) continue;
     await client.createOrReplace({
       _id: `review-${review.slug}`,
       _type: "review",
       title: review.title,
       slug: { _type: "slug", current: review.slug },
-      movie: { _type: "reference", _ref: `movie-${review.movie}` },
+      movie: { _type: "reference", _ref: movieRef },
       reviewerName: review.reviewerName,
       reviewExcerpt: review.reviewExcerpt,
       reviewBody: review.reviewBody.join("\n\n"),
@@ -111,22 +143,29 @@ async function run() {
       publishedAt: review.publishedAt,
       featured: review.featured ?? false,
     });
+    createdReviews++;
   }
-  console.log(`  ✓ ${seedReviews.length} reviews`);
+  console.log(`  ✓ Reviews: ${createdReviews} added (${existingReviews.size} already existed)`);
 
-  // 4. Site Settings singleton
-  await client.createOrReplace({
-    _id: "siteSettings",
-    _type: "siteSettings",
-    siteTitle: seedSettings.siteTitle,
-    homepageLayout: seedSettings.homepageLayout,
-    featuredMovie: { _type: "reference", _ref: `movie-${seedSettings.featuredMovie}` },
-    themePreference: seedSettings.themePreference,
-    footerDescription: seedSettings.footerDescription,
-  });
-  console.log("  ✓ siteSettings");
+  // 4. Site Settings singleton (only create if none exists)
+  const existingSettings = await client.fetch<string | null>(`*[_type == "siteSettings"][0]._id`);
+  if (!existingSettings) {
+    const featuredRef = movieIds.get(seedSettings.featuredMovie);
+    await client.createOrReplace({
+      _id: "siteSettings",
+      _type: "siteSettings",
+      siteTitle: seedSettings.siteTitle,
+      homepageLayout: seedSettings.homepageLayout,
+      featuredMovie: featuredRef ? { _type: "reference", _ref: featuredRef } : undefined,
+      themePreference: seedSettings.themePreference,
+      footerDescription: seedSettings.footerDescription,
+    });
+    console.log("  ✓ siteSettings created");
+  } else {
+    console.log("  ✓ siteSettings already exists (kept your settings)");
+  }
 
-  console.log("Done! Open /studio to view and edit your content.");
+  console.log("Done! Reload /studio and http://localhost:3000 to see all films.");
 }
 
 run().catch((err) => {
