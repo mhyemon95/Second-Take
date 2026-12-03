@@ -28,12 +28,12 @@ export const siteSettingsType = defineType({
       name: "homepageLayout",
       title: "Homepage Film Layout",
       type: "string",
-      initialValue: "grid",
+      initialValue: "list",
       options: {
         list: [
+          { title: "Horizontal Film List (Default)", value: "list" },
           { title: "Card Grid (3 columns)", value: "grid" },
           { title: "Slider / Auto-looping Reel", value: "slider" },
-          { title: "Horizontal Film List", value: "list" },
         ],
         layout: "radio",
       },

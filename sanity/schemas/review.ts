@@ -1,7 +1,6 @@
-import { defineField, defineType } from "sanity";
+import { defineField, defineType, type NumberRule } from "sanity";
 
-const ratingValidation = (rule: { required: () => { min: (n: number) => { max: (n: number) => unknown } } }) =>
-  rule.required().min(0).max(5);
+const ratingValidation = (rule: NumberRule) => rule.required().min(0).max(5);
 
 export const reviewType = defineType({
   name: "review",

@@ -38,7 +38,7 @@ export function ReviewSection({
 
       <div className="grid grid-cols-1 gap-8 pt-7 md:grid-cols-12 md:gap-10">
         {/* Summary column */}
-        <aside className="space-y-3 md:col-span-4 md:border-r md:border-line md:pr-8">
+        <aside className="space-y-3 border-b border-line pb-6 md:col-span-4 md:border-b-0 md:border-r md:pb-0 md:pr-8">
           <MovieRating rating={averageRating} size="lg" />
           <p className="text-xs text-muted">{scoredLabel}</p>
 

@@ -47,64 +47,70 @@ export function Pagination({ page, totalPages, total, pageSize }: PaginationProp
       </p>
 
       {totalPages > 1 && (
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex w-full items-center justify-between gap-1.5 sm:w-auto sm:justify-end">
           {page > 1 ? (
             <Link
               href={hrefFor(page - 1)}
               scroll={false}
-              className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-line bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface-muted/60"
+              aria-label="Previous page"
+              className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-line bg-surface px-2.5 text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface-muted/60 sm:px-3"
             >
               <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
-              Previous
+              <span className="sr-only sm:not-sr-only">Previous</span>
             </Link>
           ) : (
             <span
               aria-disabled="true"
-              className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-line bg-surface-muted/70 px-3 text-xs font-medium text-muted opacity-70"
+              aria-label="Previous page"
+              className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-line bg-surface-muted/70 px-2.5 text-xs font-medium text-muted opacity-70 sm:px-3"
             >
               <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
-              Previous
+              <span className="sr-only sm:not-sr-only">Previous</span>
             </span>
           )}
 
-          {pages.map((p, idx) =>
-            p === "ellipsis" ? (
-              <span key={`e-${idx}`} className="px-1.5 text-xs text-muted" aria-hidden="true">
-                …
-              </span>
-            ) : (
-              <Link
-                key={p}
-                href={hrefFor(p)}
-                scroll={false}
-                aria-current={p === page ? "page" : undefined}
-                className={cn(
-                  "inline-flex h-8 min-w-8 items-center justify-center rounded-[4px] border px-2 text-xs font-medium transition-colors",
-                  p === page
-                    ? "border-accent bg-accent text-accent-contrast"
-                    : "border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-muted/60",
-                )}
-              >
-                {p}
-              </Link>
-            ),
-          )}
+          <div className="flex items-center gap-1.5">
+            {pages.map((p, idx) =>
+              p === "ellipsis" ? (
+                <span key={`e-${idx}`} className="px-1.5 text-xs text-muted" aria-hidden="true">
+                  …
+                </span>
+              ) : (
+                <Link
+                  key={p}
+                  href={hrefFor(p)}
+                  scroll={false}
+                  aria-current={p === page ? "page" : undefined}
+                  className={cn(
+                    "inline-flex h-8 min-w-8 items-center justify-center rounded-[4px] border px-2 text-xs font-medium transition-colors",
+                    p === page
+                      ? "border-accent bg-accent text-accent-contrast"
+                      : "border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-muted/60",
+                  )}
+                >
+                  {p}
+                </Link>
+              ),
+            )}
+          </div>
 
           {page < totalPages ? (
             <Link
               href={hrefFor(page + 1)}
               scroll={false}
-              className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-line bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface-muted/60"
+              aria-label="Next page"
+              className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-line bg-surface px-2.5 text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface-muted/60 sm:px-3"
             >
-              Next
+              <span className="sr-only sm:not-sr-only">Next</span>
               <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
             </Link>
           ) : (
             <span
               aria-disabled="true"
-              className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-line bg-surface-muted/70 px-3 text-xs font-medium text-muted opacity-70"
+              aria-label="Next page"
+              className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-line bg-surface-muted/70 px-2.5 text-xs font-medium text-muted opacity-70 sm:px-3"
             >
-              Next
+              <span className="sr-only sm:not-sr-only">Next</span>
               <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
             </span>
           )}

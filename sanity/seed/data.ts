@@ -605,7 +605,7 @@ export const seedReviews: SeedReview[] = [
 
 export const seedSettings = {
   siteTitle: "Second Take",
-  homepageLayout: "grid" as const,
+  homepageLayout: "list" as const,
   featuredMovie: "the-quiet-harbor",
   themePreference: "light" as const,
   footerDescription:

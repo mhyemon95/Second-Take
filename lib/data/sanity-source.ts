@@ -136,7 +136,7 @@ export const sanitySource: DataSource = {
     return {
       siteTitle: raw?.siteTitle || "Second Take",
       logo: toImageAsset(raw?.logo, raw?.siteTitle || "Second Take"),
-      homepageLayout: raw?.homepageLayout ?? "grid",
+      homepageLayout: raw?.homepageLayout ?? "list",
       featuredMovieSlug: raw?.featuredMovieSlug ?? null,
       themePreference: raw?.themePreference ?? "light",
       footerDescription: raw?.footerDescription ?? "",

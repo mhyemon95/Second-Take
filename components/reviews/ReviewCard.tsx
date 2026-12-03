@@ -30,7 +30,7 @@ export function ReviewCard({ review }: ReviewCardProps) {
         <h3 className="font-serif text-[26px] leading-snug text-ink">{review.title}</h3>
       </header>
 
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-line py-3 text-xs text-muted">
+      <div className="flex flex-col gap-2.5 border-y border-line py-3.5 text-xs text-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
         <div className="inline-flex items-center gap-2">
           <span>Story</span>
           <MovieRating rating={review.storyRating} size="sm" />

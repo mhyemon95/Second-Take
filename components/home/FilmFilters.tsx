@@ -30,7 +30,7 @@ export function FilmFilters({ genres, years, active }: FilmFiltersProps) {
   return (
     <div
       aria-busy={isPending}
-      className="flex flex-wrap items-end gap-3"
+      className="grid w-full grid-cols-2 items-end gap-3 md:flex md:w-auto md:flex-wrap"
     >
       <Select
         id="filter-genre"
@@ -60,13 +60,14 @@ export function FilmFilters({ genres, years, active }: FilmFiltersProps) {
         value={active.sort}
         onChange={(e) => apply({ sort: e.target.value })}
         options={SORT_OPTIONS}
+        className="col-span-2 md:col-span-1"
       />
 
       {hasActiveFilter ? (
         <button
           type="button"
           onClick={() => apply({ genre: null, year: null, sort: null })}
-          className="h-9 rounded-[4px] px-2.5 text-xs font-medium text-accent transition-colors hover:bg-surface-muted/70 cursor-pointer"
+          className="col-span-2 h-9 justify-self-start rounded-[4px] px-2.5 text-xs font-medium text-accent transition-colors hover:bg-surface-muted/70 md:col-span-1 cursor-pointer"
         >
           Reset
         </button>

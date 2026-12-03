@@ -21,6 +21,7 @@ export function SpoilerToggle({ paragraphs }: SpoilerToggleProps) {
         aria-expanded={revealed}
         aria-controls={panelId}
         onClick={() => setRevealed((v) => !v)}
+        className="w-full sm:w-auto"
       >
         {revealed ? "Hide spoilers" : "Show spoilers"}
       </Button>

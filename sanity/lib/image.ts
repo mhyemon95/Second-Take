@@ -1,8 +1,9 @@
-import { createImageUrlBuilder, type SanityImageSource } from "@sanity/image-url";
+import imageUrlBuilder from "@sanity/image-url";
+import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import type { ImageAsset } from "@/types/movie";
 import { dataset, projectId } from "../env";
 
-const builder = createImageUrlBuilder({ projectId: projectId || "missing", dataset });
+const builder = imageUrlBuilder({ projectId: projectId || "missing", dataset });
 
 export function urlFor(source: SanityImageSource) {
   return builder.image(source);

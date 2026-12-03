@@ -41,7 +41,10 @@ export function DiscoverFilms({
             {title}
           </h2>
           {layout === "slider" ? (
-            <p className="mt-1 text-xs text-muted">Auto-looping reel · Hover to pause</p>
+            <p className="mt-1 text-xs text-muted">
+              <span className="hidden md:inline">Auto-looping reel · Hover to pause</span>
+              <span className="md:hidden">Auto-looping reel · Use arrows to step</span>
+            </p>
           ) : null}
         </div>
 

@@ -25,6 +25,26 @@ export function MovieHero({ movie }: MovieHeroProps) {
           className="block text-[13px] text-muted"
         />
 
+        {/* Mobile hero sits between metadata and synopsis per Figma Movie Detail (mobile) */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-muted md:hidden">
+          {hero ? (
+            <Image
+              src={hero.url}
+              alt={hero.alt}
+              fill
+              priority
+              sizes="100vw"
+              placeholder={hero.lqip ? "blur" : "empty"}
+              blurDataURL={hero.lqip}
+              className="object-cover"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center text-muted">
+              <Film aria-hidden="true" className="h-10 w-10" />
+            </div>
+          )}
+        </div>
+
         {movie.synopsis ? (
           <p className="pt-1 text-[15px] leading-relaxed text-ink/90">{movie.synopsis}</p>
         ) : null}
@@ -55,7 +75,7 @@ export function MovieHero({ movie }: MovieHeroProps) {
         ) : null}
       </div>
 
-      <div className="md:col-span-7">
+      <div className="hidden md:col-span-7 md:block">
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-muted">
           {hero ? (
             <Image
