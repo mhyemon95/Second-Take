@@ -27,7 +27,7 @@ export function ReviewSection({
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="mt-12 rounded-[4px] border border-line bg-surface p-6 sm:p-10"
+      className="mt-12 scroll-mt-8 rounded-[4px] border border-line bg-surface p-6 sm:p-10"
     >
       <h2
         id="reviews-heading"

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter } from "next/font/google";
+import { Geist, Instrument_Serif } from "next/font/google";
 import type { ReactNode } from "react";
 import { getSiteSettings } from "@/lib/data";
 import { getSiteUrl } from "@/lib/utils";
@@ -14,9 +14,9 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -57,12 +57,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       lang="en"
       data-theme={settings.themePreference === "dark" ? "dark" : "light"}
       suppressHydrationWarning
-      className={`${instrumentSerif.variable} ${inter.variable}`}
+      className={`${instrumentSerif.variable} ${geist.variable}`}
     >
-      <head>
+      <body suppressHydrationWarning>
         <ThemeScript defaultTheme={settings.themePreference} />
-      </head>
-      <body>{children}</body>
+        {children}
+      </body>
     </html>
   );
 }

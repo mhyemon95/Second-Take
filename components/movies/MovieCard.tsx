@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Film, MoreVertical } from "lucide-react";
+import { Film } from "lucide-react";
 import type { MovieSummary } from "@/types/movie";
 import { MovieMetadata } from "./MovieMetadata";
 import { MovieRating } from "./MovieRating";
@@ -23,18 +23,20 @@ export function MovieCard({ movie, featured = false, className }: MovieCardProps
         className,
       )}
     >
-      <article className="flex h-full flex-col">
-        {/* Top ticket body */}
+      <article className="flex h-full flex-col gap-1">
+        {/* Top ticket body — clipped 45° bottom corners leave the diagonal notch open, matching Figma */}
         <div
           className={cn(
-            "notch-bottom relative flex-1 p-4 pb-5 transition-colors duration-150",
+            "notch-bottom flex flex-1 flex-col border p-4 pb-5 transition-colors duration-150",
             featured
-              ? "bg-accent text-accent-contrast group-hover:bg-accent-hover"
-              : "border border-b-0 border-line bg-surface text-ink group-hover:border-line-strong",
+              ? "border-accent bg-accent text-accent-contrast group-hover:border-accent-hover group-hover:bg-accent-hover"
+              : "border-line bg-[#fffcf6] text-ink group-hover:border-line-strong dark:bg-surface",
           )}
         >
-          <div className="mb-3 flex items-baseline justify-between gap-2">
-            <h3 className="truncate font-serif text-[22px] leading-tight tracking-[-0.01em]">{movie.title}</h3>
+          <div className="mb-3.5 flex items-baseline justify-between gap-2">
+            <h3 className="truncate font-serif text-[22px] leading-tight tracking-[-0.01em]">
+              {movie.title}
+            </h3>
             <MovieRating
               rating={movie.averageRating}
               size="sm"
@@ -44,10 +46,10 @@ export function MovieCard({ movie, featured = false, className }: MovieCardProps
 
           <div
             className={cn(
-              "relative aspect-[4/3] w-full overflow-hidden p-1.5",
+              "relative aspect-[4/3] w-full overflow-hidden border p-2",
               featured
-                ? "border border-black/15 bg-black/10"
-                : "border border-line/80 bg-surface-muted/50",
+                ? "border-black/15 bg-black/15"
+                : "border-line bg-[#efeae0] dark:bg-surface-muted",
             )}
           >
             <div className="relative h-full w-full overflow-hidden bg-surface-muted">
@@ -56,7 +58,7 @@ export function MovieCard({ movie, featured = false, className }: MovieCardProps
                   src={image.url}
                   alt={image.alt}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 310px"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 352px"
                   placeholder={image.lqip ? "blur" : "empty"}
                   blurDataURL={image.lqip}
                   className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -70,13 +72,13 @@ export function MovieCard({ movie, featured = false, className }: MovieCardProps
           </div>
         </div>
 
-        {/* Perforated ticket stub */}
+        {/* Bottom ticket stub — separate box with clean 4px gap and open 45° top notches */}
         <div
           className={cn(
-            "notch-top relative -mt-[1px] flex items-center justify-between gap-3 px-4 py-3.5 transition-colors duration-150",
+            "notch-top flex items-center justify-between gap-3 border px-4 py-3.5 transition-colors duration-150",
             featured
-              ? "border-t border-dashed border-accent-contrast/35 bg-accent text-accent-contrast group-hover:bg-accent-hover"
-              : "border border-t border-dashed border-line bg-surface text-ink group-hover:border-line-strong",
+              ? "border-accent bg-accent text-accent-contrast group-hover:border-accent-hover group-hover:bg-accent-hover"
+              : "border-line bg-[#fffcf6] text-ink group-hover:border-line-strong dark:bg-surface",
           )}
         >
           <div className="min-w-0 space-y-1">
@@ -99,13 +101,17 @@ export function MovieCard({ movie, featured = false, className }: MovieCardProps
             </span>
           </div>
 
-          <MoreVertical
-            aria-hidden="true"
-            className={cn(
-              "h-4 w-4 shrink-0",
-              featured ? "text-accent-contrast/75" : "text-muted/70",
-            )}
-          />
+          <span aria-hidden="true" className="flex shrink-0 flex-col gap-[3px] pr-0.5">
+            {[0, 1, 2].map((dot) => (
+              <span
+                key={dot}
+                className={cn(
+                  "h-[2.5px] w-[2.5px] rounded-full",
+                  featured ? "bg-accent-contrast/75" : "bg-muted/60",
+                )}
+              />
+            ))}
+          </span>
         </div>
       </article>
     </Link>

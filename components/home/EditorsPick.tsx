@@ -13,16 +13,16 @@ export function EditorsPick({ movie }: EditorsPickProps) {
   const hero = movie.heroImage ?? movie.poster;
 
   return (
-    <section aria-labelledby="editors-pick-heading" className="pb-12 pt-10 md:pb-14 md:pt-12">
+    <section aria-labelledby="editors-pick-heading">
       <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-12">
         <div className="space-y-4 md:col-span-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
+          <p className="text-[13px] font-medium uppercase leading-[18px] tracking-[0.65px] text-accent">
             Editor&apos;s Pick
           </p>
 
           <h1
             id="editors-pick-heading"
-            className="font-serif text-5xl leading-[1.02] tracking-[-0.015em] text-ink sm:text-[62px]"
+            className="max-w-[340px] font-serif text-5xl leading-[1.02] tracking-[-0.015em] text-ink sm:text-[64px]"
           >
             {movie.title}
           </h1>

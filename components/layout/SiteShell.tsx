@@ -16,7 +16,10 @@ export async function SiteShell({ children }: { children: ReactNode }) {
 
       <Header siteTitle={settings.siteTitle} logo={settings.logo} />
 
-      <main id="main-content" className="container-page flex-1 pb-16">
+      <main
+        id="main-content"
+        className="container-page flex flex-1 flex-col gap-8 py-8 md:gap-8 md:py-12"
+      >
         {children}
       </main>
     </div>

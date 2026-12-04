@@ -31,7 +31,7 @@ export function DiscoverFilms({
   resetHref = "/",
 }: DiscoverFilmsProps) {
   return (
-    <section aria-labelledby="discover-films-heading" className="border-t border-line pt-10 md:pt-12">
+    <section aria-labelledby="discover-films-heading" className="border-t border-line pt-8 md:pt-8">
       <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div>
           <h2
@@ -71,7 +71,7 @@ export function DiscoverFilms({
       ) : layout === "slider" ? (
         <FilmCarousel movies={movies.items} featuredSlug={featuredSlug} />
       ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {movies.items.map((movie) => (
             <MovieCard key={movie._id} movie={movie} featured={movie.slug === featuredSlug} />
           ))}

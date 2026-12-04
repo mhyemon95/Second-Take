@@ -48,7 +48,7 @@ export default async function MovieDetailPage({ params }: MoviePageProps) {
 
   return (
     <SiteShell>
-      <div className="pt-8">
+      <div>
         <LinkButton href="/movies" variant="outline" size="sm">
           <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
           Back to films

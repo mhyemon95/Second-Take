@@ -16,7 +16,7 @@ export function FilmRow({ movie }: FilmRowProps) {
     <li className="border-b border-line first:border-t">
       <Link
         href={`/movies/${movie.slug}`}
-        className="group flex items-center justify-between gap-4 py-4 transition-colors hover:bg-surface/70 sm:px-2"
+        className="group -mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-center justify-between gap-4 px-2 py-4 transition-colors hover:bg-surface/70"
       >
         <div className="flex min-w-0 items-center gap-4 sm:gap-5">
           <div className="relative h-14 w-[88px] shrink-0 overflow-hidden bg-surface-muted">

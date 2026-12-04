@@ -22,7 +22,7 @@ export function Select({ id, label, options, className, ...props }: SelectProps)
       <div className="relative">
         <select
           id={id}
-          className="h-9 w-full min-w-[132px] appearance-none rounded-[4px] border border-line bg-surface pl-3 pr-8 text-[13px] text-ink transition-colors hover:border-line-strong focus-visible:border-accent"
+          className="h-10 w-full appearance-none rounded-[4px] border border-line bg-surface pl-3 pr-8 text-[13px] text-ink transition-colors hover:border-line-strong focus-visible:border-accent md:w-[160px]"
           {...props}
         >
           {options.map((opt) => (

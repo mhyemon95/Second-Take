@@ -28,18 +28,16 @@ export default async function MoviesPage({ searchParams }: MoviesPageProps) {
 
   return (
     <SiteShell>
-      <div className="pt-4">
-        <DiscoverFilms
+      <DiscoverFilms
           title="All films"
           layout={layout}
           movies={movies}
           genres={genres}
           years={years}
           activeQuery={query}
-          featuredSlug={featured?.slug ?? null}
-          resetHref="/movies"
-        />
-      </div>
+        featuredSlug={featured?.slug ?? null}
+        resetHref="/movies"
+      />
     </SiteShell>
   );
 }

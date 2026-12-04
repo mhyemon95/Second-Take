@@ -10,10 +10,10 @@ interface HeaderProps {
 export function Header({ siteTitle, logo }: HeaderProps) {
   return (
     <header className="border-b border-line bg-bg">
-      <div className="container-page flex h-16 items-center justify-between">
+      <div className="container-page flex h-[73px] items-center justify-between">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 font-serif text-[26px] leading-none tracking-[-0.01em] text-ink transition-opacity hover:opacity-80"
+          className="inline-flex items-center gap-2.5 font-serif text-[26px] leading-[32px] tracking-[-0.65px] text-ink transition-opacity hover:opacity-80"
         >
           {logo ? (
             <Image src={logo.url} alt={logo.alt} width={28} height={28} className="h-7 w-auto object-contain" />
